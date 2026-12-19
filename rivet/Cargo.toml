@@ -1,0 +1,22 @@
+[package]
+name = "rivet"
+version = "0.1.0"
+edition = "2021"
+description = "A small interpreter for the Rust that cobol2rust emits, built for the browser"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "rivet-run"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

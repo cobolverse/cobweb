@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COBWEB · run COBOL in your browser</title>
+<meta name="description" content="A COBOL playground that runs entirely in your browser: cobol2rust compiles COBOL to Rust, and rivet, a Rust interpreter built for WebAssembly, runs it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M3 0h29v20H0V3z' fill='%23e9dcb5'/%3E%3Cg fill='%23222'%3E%3Crect x='6' y='4' width='2' height='4'/%3E%3Crect x='11' y='10' width='2' height='4'/%3E%3Crect x='16' y='6' width='2' height='4'/%3E%3Crect x='21' y='12' width='2' height='4'/%3E%3Crect x='26' y='3' width='2' height='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <h1 class="logo" aria-label="COBWEB">COBWEB</h1>
+    <p class="tagline">COBOL &rarr; <a href="https://github.com/iladin/cobol2rust">cobol2rust</a> &rarr; Rust &rarr; <a href="https://github.com/iladin/cobweb/tree/main/rivet">rivet</a> (WebAssembly) &rarr; your printer. No server; it all runs in this tab.</p>
+  </div>
+  <nav class="links">
+    <a href="#how">How it works</a>
+    <a href="https://github.com/iladin/cobweb">Source</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card-strip" aria-label="Punch card for the current line">
+    <div class="card-wrap">
+      <svg id="card" viewBox="0 0 740 326" role="img" aria-labelledby="card-title"><title id="card-title">Punch card</title></svg>
+    </div>
+    <div class="card-meta">
+      <div><span class="k">CARD</span> <span id="card-no">0001</span></div>
+      <div><span class="k">COL</span> <span id="card-col">01</span></div>
+      <div id="card-zone" class="zone">SEQUENCE AREA</div>
+    </div>
+  </section>
+
+  <section class="desk">
+    <div class="panel keypunch">
+      <div class="panel-head">
+        <span class="plate">KEYPUNCH</span>
+        <label class="pick">
+          <span class="sr">Example program</span>
+          <select id="examples" aria-label="Example program"></select>
+        </label>
+        <div class="keys">
+          <button id="run" class="key key-run" title="Run (Ctrl+Enter)" disabled>RUN</button>
+          <button id="stop" class="key key-stop" title="Stop the running program" hidden>STOP</button>
+          <button id="share" class="key" title="Copy a link to this program">SHARE</button>
+        </div>
+      </div>
+      <div class="ruler" aria-hidden="true"><span id="ruler"></span></div>
+      <div class="editor" id="editor">
+        <pre class="hl" id="hl" aria-hidden="true"></pre>
+        <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"
+          aria-label="COBOL source (fixed format: column 7 is the indicator, code in columns 8 to 72)"></textarea>
+      </div>
+    </div>
+
+    <div class="panel printer">
+      <div class="panel-head">
+        <span class="plate">PRINTER</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab" aria-selected="true" data-tab="sysout" id="tab-sysout">SYSOUT</button>
+          <button role="tab" class="tab" aria-selected="false" data-tab="rust" id="tab-rust">RUST</button>
+          <button role="tab" class="tab" aria-selected="false" data-tab="datasets" id="tab-datasets">DATASETS <span id="ds-count" class="count"></span></button>
+        </div>
+      </div>
+      <div class="tabpane paper" id="pane-sysout" role="tabpanel" aria-labelledby="tab-sysout">
+        <div class="tractor left" aria-hidden="true"></div>
+        <pre id="sysout" aria-live="polite"></pre>
+        <div class="tractor right" aria-hidden="true"></div>
+      </div>
+      <div class="tabpane listing" id="pane-rust" role="tabpanel" aria-labelledby="tab-rust" hidden>
+        <div class="listing-head">
+          <span id="rust-name">program.rs</span>
+          <label><input type="checkbox" id="prelude"> runtime helpers</label>
+          <button id="copy-rust" class="mini">COPY</button>
+          <button id="dl-rust" class="mini">DOWNLOAD</button>
+        </div>
+        <pre id="rust"><span class="c">// Press RUN: the Rust that cobol2rust generates shows up here.</span></pre>
+      </div>
+      <div class="tabpane datasets" id="pane-datasets" role="tabpanel" aria-labelledby="tab-datasets" hidden>
+        <p class="ds-help">Files your program reads and writes. They live in this browser and carry over from run to run, so a program can read what the last one wrote. Name a file <code>NAME.cpy</code> to make it a COPY member.</p>
+        <div id="ds-list"></div>
+        <div class="ds-actions">
+          <button id="ds-new" class="mini">NEW DATASET</button>
+          <button id="ds-clear" class="mini">SCRATCH ALL</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="statusbar" role="status">
+    <span id="st-state" class="st-state">LOADING</span>
+    <span id="st-msg">Starting the compiler…</span>
+    <span class="spacer"></span>
+    <span id="st-times"></span>
+    <span id="st-rc" class="rc"></span>
+  </div>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <ol class="pipeline">
+      <li><b>Your COBOL</b><span>Fixed format, columns 8 to 72, as it would sit on a deck of cards.</span></li>
+      <li><b>cobfront</b><span>The COBOL front end that the cobol2rust command line uses, built for WebAssembly. It reads the source, COPY members and all.</span></li>
+      <li><b>cobol2rust</b><span>The compiler itself, one Python file, running unchanged in <a href="https://pyodide.org">Pyodide</a>. It turns the program into Rust; a deck with several programs that CALL each other goes through its machine backend.</span></li>
+      <li><b>rivet</b><span>A small interpreter for the Rust that cobol2rust writes, written in Rust and compiled to WebAssembly. It runs the program with Rust's own integer, float and formatting rules.</span></li>
+      <li><b>Printer</b><span>DISPLAY output lands on the green-bar paper; files land in DATASETS.</span></li>
+    </ol>
+    <p>Why an interpreter? A browser can't run <code>rustc</code>, so rivet runs the generated Rust directly. It is not a general Rust interpreter: it covers what cobol2rust emits, and anything else stops with a message naming the missing feature. Every build checks it: all of cobol2rust's golden examples run through rivet and must print exactly what the native <code>rustc</code> build prints.</p>
+    <p>What COBOL works is what cobol2rust supports: a practical slice of COBOL 85 with WORKING-STORAGE, tables, REDEFINES, level 88, PERFORM in all its forms, EVALUATE, the string verbs, PIC editing, line-sequential files and in-memory SORT. Anything outside it is refused by name, with the line. <a href="https://github.com/iladin/cobol2rust#supported-subset">The full list</a>.</p>
+    <p class="build" id="build-info"></p>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

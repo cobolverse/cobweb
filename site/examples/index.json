@@ -1,0 +1,42 @@
+[
+  {
+    "file": "hello.cbl",
+    "title": "HELLO: hello, world"
+  },
+  {
+    "file": "payroll.cbl",
+    "title": "PAYROLL: a printed register"
+  },
+  {
+    "file": "mandel.cbl",
+    "title": "MANDEL: Mandelbrot in fixed point"
+  },
+  {
+    "file": "fizzbuzz.cbl",
+    "title": "FIZZBUZZ: EVALUATE TRUE"
+  },
+  {
+    "file": "primes.cbl",
+    "title": "PRIMES: a sieve in a table"
+  },
+  {
+    "file": "dataset.cbl",
+    "title": "DATASET: write and read a file"
+  },
+  {
+    "file": "calls.cbl",
+    "title": "CALLS: two programs, CALL BY REFERENCE"
+  },
+  {
+    "file": "strings.cbl",
+    "title": "STRINGS: UNSTRING, INSPECT, STRING"
+  },
+  {
+    "file": "grades.cbl",
+    "title": "GRADES: SORT, THRU, level 88"
+  },
+  {
+    "file": "fib.cbl",
+    "title": "FIB: big numbers, edited pictures"
+  }
+]
