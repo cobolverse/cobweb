@@ -538,7 +538,7 @@ async function main() {
 
   fetch("build.json").then((r) => (r.ok ? r.json() : null)).then((b) => {
     if (!b) return;
-    const link = (repo, sha) => `<a href="https://github.com/iladin/${repo}/commit/${sha}">${sha.slice(0, 7)}</a>`;
+    const link = (repo, sha) => `<a href="https://github.com/cobolverse/${repo}/commit/${sha}">${sha.slice(0, 7)}</a>`;
     $("#build-info").innerHTML = `Built ${esc(b.built)} from cobweb ${link("cobweb", b.cobweb)}, cobol2rust ${link("cobol2rust", b.cobol2rust)}, cobfront ${link("cobfront", b.cobfront)}. ` +
       `Golden check at build time: ${esc(b.goldens)}.`;
   }).catch(() => {});

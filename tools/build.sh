@@ -17,7 +17,7 @@ cd "$root"
 mkdir -p build
 c2r=build/cobol2rust
 if [ ! -d "$c2r/.git" ]; then
-  git clone --quiet https://github.com/iladin/cobol2rust "$c2r"
+  git clone --quiet https://github.com/cobolverse/cobol2rust "$c2r"
 fi
 if ! git -C "$c2r" cat-file -e "$COBOL2RUST_REV^{commit}" 2>/dev/null; then
   git -C "$c2r" fetch --quiet origin "$COBOL2RUST_REV"

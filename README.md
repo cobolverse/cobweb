@@ -5,7 +5,7 @@ machine room: you type on a keypunch, the current line shows up as an
 80-column card punched in IBM 029 code, and the output comes off green-bar
 line-printer paper.
 
-**Live: <https://iladin.github.io/cobweb/>**
+**Live: <https://cobolverse.github.io/cobweb/>**
 
 ## How a program runs
 
@@ -14,7 +14,7 @@ COBOL ──► cobfront (WebAssembly) ──► cobol2rust.py (Pyodide) ──�
 ```
 
 1. **cobfront**, the COBOL front end that
-   [cobol2rust](https://github.com/iladin/cobol2rust) uses on the command
+   [cobol2rust](https://github.com/cobolverse/cobol2rust) uses on the command
    line, reads the source (COPY members included) in its WebAssembly build.
 2. **cobol2rust.py** runs unchanged in [Pyodide](https://pyodide.org) and
    turns cobfront's syntax tree into a Rust program.
