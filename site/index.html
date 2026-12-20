@@ -12,11 +12,11 @@
 <header class="masthead">
   <div class="brand">
     <h1 class="logo" aria-label="COBWEB">COBWEB</h1>
-    <p class="tagline">COBOL &rarr; <a href="https://github.com/iladin/cobol2rust">cobol2rust</a> &rarr; Rust &rarr; <a href="https://github.com/iladin/cobweb/tree/main/rivet">rivet</a> (WebAssembly) &rarr; your printer. No server; it all runs in this tab.</p>
+    <p class="tagline">COBOL &rarr; <a href="https://github.com/cobolverse/cobol2rust">cobol2rust</a> &rarr; Rust &rarr; <a href="https://github.com/cobolverse/cobweb/tree/main/rivet">rivet</a> (WebAssembly) &rarr; your printer. No server; it all runs in this tab.</p>
   </div>
   <nav class="links">
     <a href="#how">How it works</a>
-    <a href="https://github.com/iladin/cobweb">Source</a>
+    <a href="https://github.com/cobolverse/cobweb">Source</a>
   </nav>
 </header>
 
@@ -106,7 +106,7 @@
       <li><b>Printer</b><span>DISPLAY output lands on the green-bar paper; files land in DATASETS.</span></li>
     </ol>
     <p>Why an interpreter? A browser can't run <code>rustc</code>, so rivet runs the generated Rust directly. It is not a general Rust interpreter: it covers what cobol2rust emits, and anything else stops with a message naming the missing feature. Every build checks it: all of cobol2rust's golden examples run through rivet and must print exactly what the native <code>rustc</code> build prints.</p>
-    <p>What COBOL works is what cobol2rust supports: a practical slice of COBOL 85 with WORKING-STORAGE, tables, REDEFINES, level 88, PERFORM in all its forms, EVALUATE, the string verbs, PIC editing, line-sequential files and in-memory SORT. Anything outside it is refused by name, with the line. <a href="https://github.com/iladin/cobol2rust#supported-subset">The full list</a>.</p>
+    <p>What COBOL works is what cobol2rust supports: a practical slice of COBOL 85 with WORKING-STORAGE, tables, REDEFINES, level 88, PERFORM in all its forms, EVALUATE, the string verbs, PIC editing, line-sequential files and in-memory SORT. Anything outside it is refused by name, with the line. <a href="https://github.com/cobolverse/cobol2rust#supported-subset">The full list</a>.</p>
     <p class="build" id="build-info"></p>
   </section>
 </main>
