@@ -1,0 +1,9 @@
+<p>A loop with a counter is <code>PERFORM VARYING</code>. The test comes <b>before</b> each pass and says when to <b>stop</b>, not when to go on.</p>
+<pre>PERFORM VARYING DAY-NO FROM 1 BY 1
+        UNTIL DAY-NO &gt; 7
+    DISPLAY "DAY " DAY-NO
+END-PERFORM</pre>
+<p>Make the counter big enough to go one past the end: a <code>PIC 9</code> can never be greater than 9.</p>
+<div class="task"><p>Print the times table for <code>BASE-NUMBER</code>, from 1 to 12. For 7 it starts:</p><pre> 1 X 07 =   7
+ 2 X 07 =  14
+ 3 X 07 =  21</pre></div>

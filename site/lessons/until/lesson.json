@@ -1,0 +1,37 @@
+{
+  "hints": [
+    "Wrap the COMPUTE and the ADD in PERFORM UNTIL ... END-PERFORM.",
+    "Stop when BALANCE >= GOAL."
+  ],
+  "rules": [
+    {
+      "need": "\\bUNTIL\\b",
+      "message": "Uses PERFORM UNTIL"
+    }
+  ],
+  "cases": [
+    {
+      "name": "1,000 to 2,000 at 5%"
+    },
+    {
+      "name": "already there",
+      "set": {
+        "BALANCE": "2500.00"
+      }
+    },
+    {
+      "name": "slow savings at 1.25%",
+      "set": {
+        "RATE": "1.25"
+      }
+    },
+    {
+      "name": "landing exactly on the goal",
+      "set": {
+        "BALANCE": "100.00",
+        "RATE": "10.00",
+        "GOAL": "121.00"
+      }
+    }
+  ]
+}

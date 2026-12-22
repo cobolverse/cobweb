@@ -1,0 +1,6 @@
+[
+  "SHOP  ADA           800.00\nSHOP  GRACE         945.00\nSHOP  TOTAL       1,745.00\nYARD  JEAN          300.00\nYARD  TOTAL         300.00\nALL DEPARTMENTS   2,045.00\n",
+  "LAB   ALAN           99.99\nLAB   TOTAL          99.99\nALL DEPARTMENTS      99.99\n",
+  "ALL DEPARTMENTS       0.00\n",
+  "D1    W00           120.00\nD1    W01           185.25\nD1    W02           254.00\nD1    TOTAL         559.25\nD2    W03           326.25\nD2    W04           402.00\nD2    W05           481.25\nD2    TOTAL       1,209.50\nD3    W06           564.00\nD3    W07           650.25\nD3    W08           740.00\nD3    TOTAL       1,954.25\nD4    W09           833.25\nD4    W10           930.00\nD4    W11         1,030.25\nD4    TOTAL       2,793.50\nD5    W12         1,134.00\nD5    TOTAL       1,134.00\nALL DEPARTMENTS   7,650.50\n"
+]

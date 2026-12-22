@@ -1,0 +1,5 @@
+<p>COBOL grew up on punched cards, and each column still has a job:</p>
+<table><tr><th>1&ndash;6</th><td>sequence numbers, ignored</td></tr><tr><th>7</th><td><code>*</code> here makes the line a comment</td></tr><tr><th>8&ndash;11</th><td>Area A: divisions, sections, paragraph names, level 01</td></tr><tr><th>12&ndash;72</th><td>Area B: statements</td></tr><tr><th>73&ndash;80</th><td>ignored by the compiler</td></tr></table>
+<p>Anything past column 72 falls off the card. A long line has to be broken in two. The Tab key jumps to column 8, then 12.</p>
+<div class="task"><p>One card in this deck runs past column 72. Break it up so that every card fits, and it still prints:</p><pre>THE CARD READER IS CLOSED FOR REPAIRS
+PLEASE LEAVE YOUR DECK WITH THE OPERATOR</pre></div>

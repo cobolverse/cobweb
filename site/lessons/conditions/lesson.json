@@ -1,0 +1,50 @@
+{
+  "hints": [
+    "The 88s go right under ORDER-STATUS, before PROCEDURE DIVISION.",
+    "88 IS-OPEN VALUES \"N\" \"P\" \"H\".",
+    "In the ELSE of IF IS-SHIPPED, put another IF ... ELSE ... END-IF."
+  ],
+  "rules": [
+    {
+      "need": "\\b88\\s+IS-SHIPPED\\b",
+      "message": "Defines the level 88 IS-SHIPPED"
+    },
+    {
+      "need": "\\b88\\s+IS-OPEN\\b",
+      "message": "Defines the level 88 IS-OPEN"
+    },
+    {
+      "avoid": "\\bIF\\s+ORDER-STATUS\\b",
+      "message": "Asks by name, not with IF ORDER-STATUS = ..."
+    }
+  ],
+  "cases": [
+    {
+      "name": "shipped"
+    },
+    {
+      "name": "new order",
+      "set": {
+        "ORDER-STATUS": "\"N\""
+      }
+    },
+    {
+      "name": "on hold",
+      "set": {
+        "ORDER-STATUS": "\"H\""
+      }
+    },
+    {
+      "name": "packed",
+      "set": {
+        "ORDER-STATUS": "\"P\""
+      }
+    },
+    {
+      "name": "a mystery",
+      "set": {
+        "ORDER-STATUS": "\"?\""
+      }
+    }
+  ]
+}

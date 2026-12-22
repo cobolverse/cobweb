@@ -1,0 +1,16 @@
+      *> fails: output
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. BILL.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 PRICE          PIC 9(4)V99  VALUE 1249.50.
+       01 QUANTITY       PIC 99       VALUE 3.
+       01 TOTAL          PIC 9(6)V99.
+       01 QUANTITY-OUT   PIC Z9.
+       01 TOTAL-OUT      PIC $$$$,$$$.99.
+       PROCEDURE DIVISION.
+           COMPUTE TOTAL = PRICE * QUANTITY
+           MOVE QUANTITY TO QUANTITY-OUT
+           MOVE TOTAL TO TOTAL-OUT
+           DISPLAY QUANTITY-OUT " ITEMS " TOTAL-OUT
+           STOP RUN.

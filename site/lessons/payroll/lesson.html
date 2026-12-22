@@ -1,0 +1,9 @@
+<p>Your final job is the report that kept a million mainframes busy: a list sorted by department, with a total each time the department changes. That change is called a <b>control break</b>.</p>
+<ol><li>Remember the department of the last record in <code>LAST-DEPT</code>.</li><li>When a new record has a different one, print the total for the old department, set it back to zero, and remember the new one.</li><li>After the last record, print the total once more. Forgetting the last group is the classic bug.</li></ol>
+<p>There is nothing to total before the first record, so skip it while <code>LAST-DEPT</code> is still <code>SPACES</code>.</p>
+<div class="task"><p>The program already reads <code>time-file.dat</code> and prints each worker. Add the department totals:</p><pre>SHOP  ADA           800.00
+SHOP  GRACE         945.00
+SHOP  TOTAL       1,745.00
+YARD  JEAN          300.00
+YARD  TOTAL         300.00
+ALL DEPARTMENTS   2,045.00</pre></div>

@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ORDERS.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 ORDER-STATUS   PIC X  VALUE "S".
+       PROCEDURE DIVISION.
+           IF ORDER-STATUS = "S"
+               DISPLAY "ON ITS WAY"
+           END-IF
+           STOP RUN.

@@ -1,0 +1,37 @@
+{
+  "hints": [
+    "Keep the COMPUTE that is there for the ELSE path.",
+    "In the IF path, OVERTIME is HOURS - 40.",
+    "Overtime pay is 40 * RATE + OVERTIME * RATE * 1.5."
+  ],
+  "rules": [
+    {
+      "need": "\\bIF\\b",
+      "message": "Uses IF"
+    }
+  ],
+  "cases": [
+    {
+      "name": "45 hours"
+    },
+    {
+      "name": "exactly 40 hours",
+      "set": {
+        "HOURS": "40"
+      }
+    },
+    {
+      "name": "12 hours",
+      "set": {
+        "HOURS": "12"
+      }
+    },
+    {
+      "name": "41 hours at 13.35",
+      "set": {
+        "HOURS": "41",
+        "RATE": "13.35"
+      }
+    }
+  ]
+}

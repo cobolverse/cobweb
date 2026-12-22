@@ -1,0 +1,18 @@
+{
+  "hints": [
+    "Watch the COL counter next to the card as you move the cursor along the long line.",
+    "Put the second DISPLAY on a line of its own, starting in column 12."
+  ],
+  "rules": [
+    {
+      "columns": true,
+      "message": "No card runs past column 72"
+    }
+  ],
+  "cases": [
+    {
+      "name": "both notices"
+    }
+  ],
+  "card": true
+}

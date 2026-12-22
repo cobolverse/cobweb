@@ -1,0 +1,12 @@
+{
+  "hints": [
+    "Change the text inside the quotes of the DISPLAY that is already there.",
+    "Add a second DISPLAY under the first one, starting in the same column."
+  ],
+  "rules": [],
+  "cases": [
+    {
+      "name": "the two lines"
+    }
+  ]
+}

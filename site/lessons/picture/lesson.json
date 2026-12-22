@@ -1,0 +1,21 @@
+{
+  "hints": [
+    "PIC X(10) is ten characters. PIC 9(4) is four digits.",
+    "Add two MOVE statements before the DISPLAY."
+  ],
+  "rules": [
+    {
+      "need": "\\bMOVE\\b.*\\bTO\\s+ITEM-NAME\\b",
+      "message": "Uses MOVE to fill ITEM-NAME"
+    },
+    {
+      "need": "\\bMOVE\\b.*\\bTO\\s+ITEM-COUNT\\b",
+      "message": "Uses MOVE to fill ITEM-COUNT"
+    }
+  ],
+  "cases": [
+    {
+      "name": "the stock line"
+    }
+  ]
+}

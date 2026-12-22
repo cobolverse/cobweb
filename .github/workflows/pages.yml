@@ -2,8 +2,9 @@ name: Pages
 
 # Builds the playground (tools/build.sh: cobol2rust at the pinned commit,
 # cobfront and rivet for WebAssembly), checks it (cobol2rust's golden suite
-# through rivet, every example through rivet, rivet.wasm and rustc), and
-# deploys dist/ from main. Pull requests build and check without deploying.
+# through rivet, every example through rivet, rivet.wasm and rustc, every
+# lesson against GnuCOBOL), and deploys dist/ from main. Pull requests build
+# and check without deploying.
 
 on:
   push:
@@ -32,6 +33,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
+      - name: Install GnuCOBOL, the reference for the lessons
+        run: sudo apt-get update -q && sudo apt-get install -yq gnucobol3
       - name: Build and check the site
         run: tools/build.sh
       - uses: actions/upload-pages-artifact@v3

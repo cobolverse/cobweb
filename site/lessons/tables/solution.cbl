@@ -1,0 +1,24 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SCORES.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 SCORE-DATA     PIC X(15)  VALUE "071088093064079".
+       01 SCORE-TABLE REDEFINES SCORE-DATA.
+          05 SCORE       PIC 999  OCCURS 5 TIMES.
+       01 I              PIC 9.
+       01 HIGHEST        PIC 999  VALUE 0.
+       01 TOTAL          PIC 9(4) VALUE 0.
+       01 AVERAGE        PIC 999V9.
+       01 AVERAGE-OUT    PIC ZZ9.9.
+       PROCEDURE DIVISION.
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+               ADD SCORE(I) TO TOTAL
+               IF SCORE(I) > HIGHEST
+                   MOVE SCORE(I) TO HIGHEST
+               END-IF
+           END-PERFORM
+           COMPUTE AVERAGE ROUNDED = TOTAL / 5
+           MOVE AVERAGE TO AVERAGE-OUT
+           DISPLAY "HIGHEST " HIGHEST
+           DISPLAY "AVERAGE " AVERAGE-OUT
+           STOP RUN.

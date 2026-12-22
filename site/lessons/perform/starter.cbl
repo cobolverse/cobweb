@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. BANNER.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 ROW-COUNT      PIC 9  VALUE 3.
+       PROCEDURE DIVISION.
+       MAIN-LINE.
+           DISPLAY "+----------+"
+           STOP RUN.

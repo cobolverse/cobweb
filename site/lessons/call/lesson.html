@@ -1,0 +1,13 @@
+<p>Big systems are many small programs that <code>CALL</code> each other. The caller passes its fields, and the called program describes them in its <code>LINKAGE SECTION</code>.</p>
+<pre>    CALL "DOUBLER" USING N ANSWER
+    ...
+PROGRAM-ID. DOUBLER.
+DATA DIVISION.
+LINKAGE SECTION.
+01 A-NUMBER       PIC 99.
+01 ITS-DOUBLE     PIC 999.
+PROCEDURE DIVISION USING A-NUMBER ITS-DOUBLE.
+    COMPUTE ITS-DOUBLE = A-NUMBER * 2
+    GOBACK.</pre>
+<p>The names can differ: only the order counts. Both sides share the same storage, so a change made in one is seen in the other. The pictures must match.</p>
+<div class="task"><p><code>THERMO</code> is finished. Complete <code>CONVERT</code> so that it turns Celsius into Fahrenheit (times 9, divided by 5, plus 32):</p><pre>100 C IS 212 F</pre></div>

@@ -1,0 +1,25 @@
+      *> fails: output
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. NAMES.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 FULL-NAME      PIC X(30)  VALUE "LOVELACE,ADA".
+       01 LAST-NAME      PIC X(15).
+       01 FIRST-NAME     PIC X(15).
+       01 LETTER-COUNT   PIC 99     VALUE 0.
+       01 GREETING       PIC X(40).
+       PROCEDURE DIVISION.
+           UNSTRING FULL-NAME DELIMITED BY ","
+               INTO LAST-NAME FIRST-NAME
+           END-UNSTRING
+           INSPECT FULL-NAME TALLYING LETTER-COUNT FOR ALL "A"
+           MOVE SPACES TO GREETING
+           STRING "DEAR " DELIMITED BY SIZE
+                  FIRST-NAME DELIMITED BY SIZE
+                  " " DELIMITED BY SIZE
+                  LAST-NAME DELIMITED BY SPACE
+               INTO GREETING
+           END-STRING
+           DISPLAY GREETING
+           DISPLAY "LETTER A: " LETTER-COUNT
+           STOP RUN.
