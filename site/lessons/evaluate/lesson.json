@@ -1,0 +1,60 @@
+{
+  "hints": [
+    "EVALUATE WEIGHT replaces the first MOVE.",
+    "WHEN 1 THRU 5 MOVE 4.50 TO POSTAGE",
+    "WHEN OTHER catches everything over 20 kg. Close with END-EVALUATE."
+  ],
+  "rules": [
+    {
+      "need": "\\bEVALUATE\\b",
+      "message": "Uses EVALUATE"
+    }
+  ],
+  "cases": [
+    {
+      "name": "12 kg"
+    },
+    {
+      "name": "0 kg",
+      "set": {
+        "WEIGHT": "0"
+      }
+    },
+    {
+      "name": "1 kg",
+      "set": {
+        "WEIGHT": "1"
+      }
+    },
+    {
+      "name": "5 kg",
+      "set": {
+        "WEIGHT": "5"
+      }
+    },
+    {
+      "name": "6 kg",
+      "set": {
+        "WEIGHT": "6"
+      }
+    },
+    {
+      "name": "20 kg",
+      "set": {
+        "WEIGHT": "20"
+      }
+    },
+    {
+      "name": "21 kg",
+      "set": {
+        "WEIGHT": "21"
+      }
+    },
+    {
+      "name": "999 kg",
+      "set": {
+        "WEIGHT": "999"
+      }
+    }
+  ]
+}

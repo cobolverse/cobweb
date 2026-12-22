@@ -1,0 +1,26 @@
+{
+  "hints": [
+    "Replace each MOVE with a COMPUTE.",
+    "15% of the pay is PAY * 0.15.",
+    "98.325 has to become 98.33, so TAX needs ROUNDED."
+  ],
+  "rules": [],
+  "cases": [
+    {
+      "name": "38 hours at 17.25"
+    },
+    {
+      "name": "7 hours at 9.99",
+      "set": {
+        "HOURS": "7",
+        "RATE": "9.99"
+      }
+    },
+    {
+      "name": "no hours at all",
+      "set": {
+        "HOURS": "0"
+      }
+    }
+  ]
+}

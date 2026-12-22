@@ -1,0 +1,8 @@
+<p>When there are more than two paths, <code>EVALUATE</code> beats a ladder of <code>IF</code>s. The first <code>WHEN</code> that matches wins, and <code>THRU</code> gives a range.</p>
+<pre>EVALUATE MONTH-NO
+    WHEN 12        DISPLAY "WINTER"
+    WHEN 1 THRU 2  DISPLAY "WINTER"
+    WHEN OTHER     DISPLAY "NOT WINTER"
+END-EVALUATE</pre>
+<p>Nothing falls through to the next case.</p>
+<div class="task"><p>Set <code>POSTAGE</code> by weight:</p><table><tr><th>0 kg</th><td>0.00</td></tr><tr><th>1 to 5 kg</th><td>4.50</td></tr><tr><th>6 to 20 kg</th><td>9.25</td></tr><tr><th>more</th><td>31.00</td></tr></table><p>12 kg prints:</p><pre>012 KG  9.25</pre></div>

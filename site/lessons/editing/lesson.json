@@ -1,0 +1,32 @@
+{
+  "hints": [
+    "QUANTITY-OUT is PIC Z9: the last position stays a 9, so that zero still prints.",
+    "TOTAL-OUT needs four dollar signs, a comma, two more dollar signs, then 9.99."
+  ],
+  "rules": [],
+  "cases": [
+    {
+      "name": "3 at 1249.50"
+    },
+    {
+      "name": "12 at 0.05",
+      "set": {
+        "PRICE": "0.05",
+        "QUANTITY": "12"
+      }
+    },
+    {
+      "name": "99 at 9999.99",
+      "set": {
+        "PRICE": "9999.99",
+        "QUANTITY": "99"
+      }
+    },
+    {
+      "name": "nothing",
+      "set": {
+        "QUANTITY": "0"
+      }
+    }
+  ]
+}

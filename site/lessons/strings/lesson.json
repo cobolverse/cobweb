@@ -1,0 +1,44 @@
+{
+  "hints": [
+    "UNSTRING FULL-NAME DELIMITED BY \",\" INTO LAST-NAME FIRST-NAME",
+    "INSPECT FULL-NAME TALLYING LETTER-COUNT FOR ALL \"A\"",
+    "MOVE SPACES TO GREETING, then STRING four pieces into it: \"DEAR \", the first name, \" \" and the last name."
+  ],
+  "rules": [
+    {
+      "need": "\\bUNSTRING\\b",
+      "message": "Uses UNSTRING"
+    },
+    {
+      "need": "(^|\\s)STRING\\b",
+      "message": "Uses STRING"
+    },
+    {
+      "need": "\\bINSPECT\\b",
+      "message": "Uses INSPECT"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Ada Lovelace"
+    },
+    {
+      "name": "Grace Hopper",
+      "set": {
+        "FULL-NAME": "\"HOPPER,GRACE\""
+      }
+    },
+    {
+      "name": "Jean Sammet",
+      "set": {
+        "FULL-NAME": "\"SAMMET,JEAN\""
+      }
+    },
+    {
+      "name": "no A at all",
+      "set": {
+        "FULL-NAME": "\"NEWTON,ERIN\""
+      }
+    }
+  ]
+}

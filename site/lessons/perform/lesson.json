@@ -1,0 +1,34 @@
+{
+  "hints": [
+    "Below STOP RUN, start PRINT-RULE. in column 8 with a DISPLAY under it. Do the same for PRINT-ROW.",
+    "PERFORM PRINT-ROW ROW-COUNT TIMES",
+    "PRINT-RULE is performed twice: before the rows and after them."
+  ],
+  "rules": [
+    {
+      "need": "\\bPERFORM\\s+PRINT-RULE\\b",
+      "message": "Performs PRINT-RULE"
+    },
+    {
+      "need": "\\bPERFORM\\s+PRINT-ROW\\b",
+      "message": "Performs PRINT-ROW"
+    }
+  ],
+  "cases": [
+    {
+      "name": "3 rows"
+    },
+    {
+      "name": "1 row",
+      "set": {
+        "ROW-COUNT": "1"
+      }
+    },
+    {
+      "name": "7 rows",
+      "set": {
+        "ROW-COUNT": "7"
+      }
+    }
+  ]
+}

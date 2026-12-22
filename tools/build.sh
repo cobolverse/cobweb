@@ -9,7 +9,9 @@
 # 3. runs cobol2rust's golden suite through rivet, and every example on the
 #    site through rivet (native and WebAssembly) and through rustc: all must
 #    agree, or the build fails
-# 4. assembles dist/
+# 4. grades every lesson's solution, starter and wrong answers, with GnuCOBOL
+#    as the reference when cobc is installed
+# 5. assembles dist/
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
@@ -32,11 +34,14 @@ cargo build --release --lib --target wasm32-unknown-unknown --manifest-path rive
 
 python3 tools/test_goldens.py "$c2r" --rustc | tee build/goldens.txt
 python3 tools/test_examples.py "$c2r"
+# GnuCOBOL is the lessons' reference; without it, trust the committed outputs
+if command -v cobc >/dev/null; then node tools/test_lessons.mjs "$c2r"; else node tools/test_lessons.mjs "$c2r" --no-cobc; fi
 
 rm -rf dist
 mkdir -p dist/py dist/wasm dist/examples
 cp site/*.html site/*.css site/*.js dist/
 cp site/examples/* dist/examples/
+cp -r site/lessons dist/lessons
 cp site/glue.py dist/py/glue.py
 cp "$c2r/cobol2rust.py" dist/py/cobol2rust.py
 cp "$c2r/build/cobfront/web/wasm/target/wasm32-unknown-unknown/release/cobfront_web.wasm" dist/wasm/cobfront.wasm

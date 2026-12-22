@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn COBOL · COBWEB</title>
+<meta name="description" content="Sixteen short COBOL lessons, graded in your browser: from DISPLAY to a payroll report with control breaks. Nothing to install.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M3 0h29v20H0V3z' fill='%23e9dcb5'/%3E%3Cg fill='%23222'%3E%3Crect x='6' y='4' width='2' height='4'/%3E%3Crect x='11' y='10' width='2' height='4'/%3E%3Crect x='16' y='6' width='2' height='4'/%3E%3Crect x='21' y='12' width='2' height='4'/%3E%3Crect x='26' y='3' width='2' height='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <h1 class="logo" aria-label="COBWEB: learn COBOL">COBWEB</h1>
+    <p class="tagline">Learn COBOL in sixteen short lessons, graded right here in this tab.</p>
+  </div>
+  <nav class="links">
+    <a href="./">Playground</a>
+    <a href="https://github.com/cobolverse/cobweb">Source</a>
+  </nav>
+</header>
+
+<main>
+  <nav id="tray" class="tray" aria-label="Lessons"></nav>
+
+  <section class="desk classroom">
+    <article class="manual" aria-labelledby="title">
+      <p class="manual-no" id="number"></p>
+      <h2 id="title" tabindex="-1">Loading…</h2>
+      <div id="text"></div>
+      <div class="help">
+        <ol id="hints" class="hints"></ol>
+        <div id="answer" hidden>
+          <h3>One answer</h3>
+          <pre id="answer-code" class="hl"></pre>
+        </div>
+        <div class="help-keys">
+          <button id="hint" class="mini"></button>
+          <button id="show-answer" class="mini">SHOW THE ANSWER</button>
+        </div>
+        <p class="help-note">No help earns an A, a hint makes it a B, and seeing the answer makes it a C.</p>
+      </div>
+    </article>
+
+    <div class="bench">
+      <div class="panel keypunch">
+        <div class="panel-head">
+          <span class="plate">KEYPUNCH</span>
+          <span id="position" class="position"></span>
+          <div class="keys">
+            <button id="reset" class="key" title="Start this lesson's program over">RESET</button>
+            <button id="run" class="key" title="Run it without grading (Ctrl+Enter)" disabled>RUN</button>
+            <button id="grade" class="key key-run" title="Grade it (Ctrl+Shift+Enter)" disabled>GRADE</button>
+          </div>
+        </div>
+        <div id="card-box" class="card-wrap" hidden>
+          <svg id="card" viewBox="0 0 740 326" role="img" aria-labelledby="card-title"><title id="card-title">Punch card for the current line</title></svg>
+        </div>
+        <div class="ruler" aria-hidden="true"><span id="ruler"></span></div>
+        <div class="editor" id="editor">
+          <pre class="hl" id="hl" aria-hidden="true"></pre>
+          <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"
+            aria-label="Your COBOL program (fixed format: code in columns 8 to 72)"></textarea>
+        </div>
+        <div id="files"></div>
+      </div>
+
+      <div class="panel printer">
+        <div class="panel-head">
+          <span class="plate">PRINTER</span>
+          <div class="keys"><button id="next" class="key key-run" hidden>NEXT LESSON</button></div>
+        </div>
+        <div class="tabpane paper">
+          <div class="tractor left" aria-hidden="true"></div>
+          <pre id="sysout" aria-live="polite"></pre>
+          <div class="tractor right" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="statusbar" role="status">
+    <span id="st-state" class="st-state busy">LOADING</span>
+    <span id="st-msg">Starting the compiler…</span>
+  </div>
+
+  <section class="how">
+    <h2>How grading works</h2>
+    <p>GRADE compiles your program with <a href="https://github.com/cobolverse/cobol2rust">cobol2rust</a> and runs it several times. Between runs it changes the data, either a <code>VALUE</code> in WORKING-STORAGE or the input file, so typing in the expected answer won't pass. The expected printouts come from GnuCOBOL. Spaces at the end of a line don't count.</p>
+    <p>Your programs and grades are kept in this browser and nowhere else. <button id="transcript" class="mini" disabled>PRINT TRANSCRIPT</button> <button id="forget" class="mini">ERASE MY GRADES</button></p>
+  </section>
+</main>
+
+<script type="module" src="learn.js"></script>
+</body>
+</html>

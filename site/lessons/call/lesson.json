@@ -1,0 +1,36 @@
+{
+  "hints": [
+    "Add 01 DEGREES-F PIC 999. to the LINKAGE SECTION.",
+    "PROCEDURE DIVISION USING needs both names, Celsius first.",
+    "COMPUTE DEGREES-F = DEGREES-C * 9 / 5 + 32"
+  ],
+  "rules": [
+    {
+      "need": "\\bCALL\\b",
+      "message": "THERMO still CALLs CONVERT"
+    }
+  ],
+  "cases": [
+    {
+      "name": "boiling water"
+    },
+    {
+      "name": "freezing water",
+      "set": {
+        "CELSIUS": "0"
+      }
+    },
+    {
+      "name": "a warm day",
+      "set": {
+        "CELSIUS": "30"
+      }
+    },
+    {
+      "name": "a hot oven",
+      "set": {
+        "CELSIUS": "250"
+      }
+    }
+  ]
+}

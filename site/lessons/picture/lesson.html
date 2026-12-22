@@ -1,0 +1,9 @@
+<p>Variables live in <code>WORKING-STORAGE</code>. Each one has a <b>picture</b> of what it holds: <code>X</code> is any character, <code>9</code> is a digit, and a number in brackets repeats it.</p>
+<pre>01 CITY           PIC X(8).
+01 FLOOR-NUMBER   PIC 9(3).</pre>
+<p><code>MOVE</code> copies a value in. Fields never change size: text is padded with spaces on the right, and numbers with zeros on the left.</p>
+<pre>MOVE "OSLO" TO CITY
+MOVE 7 TO FLOOR-NUMBER
+DISPLAY CITY FLOOR-NUMBER</pre>
+<p>prints <code>OSLO&nbsp;&nbsp;&nbsp;&nbsp;007</code>.</p>
+<div class="task"><p>Give <code>ITEM-NAME</code> room for 10 characters and <code>ITEM-COUNT</code> room for 4 digits. Move <code>"BOLT"</code> and <code>42</code> into them, so that the program prints:</p><pre>[BOLT      ] 0042</pre></div>

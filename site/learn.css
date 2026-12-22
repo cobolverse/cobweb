@@ -1,0 +1,94 @@
+/* The lessons page, on top of style.css: a tray of cards, a reference
+   manual page, and the keypunch and printer stacked beside it. */
+
+/* ---------- the tray of lesson cards ---------- */
+
+.tray { display: grid; grid-template-columns: 5fr 3fr 4fr 4fr; gap: .4rem 1.2rem; margin: .6rem 0 1.2rem; }
+.tray h2 { margin: 0 0 .3rem; font: 700 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #a8a295; }
+.tray ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .35rem; }
+.tray a {
+  position: relative;
+  display: block;
+  height: 4.6rem;
+  padding: .35rem .4rem .3rem .55rem;
+  background: var(--card);
+  color: #2a2622;
+  text-decoration: none;
+  font-size: .74rem;
+  line-height: 1.2;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);
+}
+.tray a:hover { background: #fbf2d6; }
+.tray a[aria-current] { background: var(--amber); }
+.tray a:focus-visible { outline: 3px solid #1f4e8c; outline-offset: -3px; }
+.tray .no { display: block; font: 700 .72rem var(--mono); color: #8f3d1b; }
+.tray a[aria-current] .no { color: #2a1d00; }
+.tray .stamp {
+  position: absolute; right: .25rem; bottom: .2rem;
+  width: 1.45rem; height: 1.45rem; border: 2px solid #a3241a; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 800 .8rem var(--mono); color: #a3241a; background: rgba(255,255,255,.55); transform: rotate(-12deg);
+}
+
+/* ---------- the manual page ---------- */
+
+.classroom { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); align-items: start; }
+.manual {
+  background: #f7f3e8;
+  color: #2b2a27;
+  border-radius: 3px;
+  border-left: 1.6rem solid #ddd3b8;
+  padding: 1.2rem 1.3rem 1.3rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,.45);
+  line-height: 1.5;
+  font-size: .97rem;
+}
+.manual a { color: #1f4e8c; }
+.manual-no { margin: 0; font: 700 .76rem var(--mono); letter-spacing: .06em; color: #8f3d1b; }
+.manual h2 { margin: .15rem 0 .7rem; font-size: 1.6rem; line-height: 1.15; }
+.manual h2:focus { outline: none; }
+.manual h3 { font: 700 .82rem var(--mono); margin: 1rem 0 .4rem; }
+.manual p { margin: 0 0 .7rem; }
+.manual ol { margin: 0 0 .7rem; padding-left: 1.3rem; }
+.manual code { font-family: var(--mono); font-size: .88em; background: #e8e0c9; padding: .05em .25em; border-radius: 2px; }
+.manual pre {
+  margin: 0 0 .8rem; padding: .55rem .7rem; overflow-x: auto;
+  font: 12.5px/1.5 var(--mono); background: #ece5d1; border-radius: 3px;
+}
+.manual table { border-collapse: collapse; margin: 0 0 .8rem; font-size: .9rem; }
+.manual th, .manual td { text-align: left; vertical-align: top; padding: .18rem .8rem .18rem 0; border-bottom: 1px solid #ddd3b8; }
+.manual th { font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+.task { background: #fffdf6; border: 2px solid #2c3138; border-radius: 3px; padding: .75rem .85rem .1rem; }
+.task::before { content: "YOUR JOB"; display: block; margin-bottom: .3rem; font: 700 .76rem var(--mono); letter-spacing: .14em; }
+.task pre { padding-block: 0; font-size: 12px; background: repeating-linear-gradient(180deg, var(--greenbar) 0 1.5em, #f3f1e6 1.5em 3em); }
+.help { margin-top: 1rem; }
+.hints:empty { display: none; }
+.hints li { margin-bottom: .35rem; }
+.help-keys { display: flex; flex-wrap: wrap; gap: .5rem; }
+.manual .help-note { margin: .6rem 0 0; font-size: .82rem; color: #655f50; }
+
+/* ---------- the bench: keypunch over printer ---------- */
+
+.bench { display: grid; gap: 1.1rem; min-width: 0; }
+.bench .panel { min-height: 0; }
+.bench .editor { min-height: 20rem; max-height: 34rem; }
+.bench .paper { min-height: 13rem; }
+.position { font: .76rem var(--mono); color: #4d4636; white-space: pre; }
+.bench .card-wrap { flex: none; margin-bottom: .6rem; filter: none; }
+.bench #card { max-height: 210px; }
+#files h3 { margin: .7rem 0 .3rem; font: 700 .78rem var(--mono); color: #3a3529; }
+#files pre { margin: 0; padding: .45rem .7rem; max-height: 9rem; overflow: auto; font: 13px/1.5 var(--mono); color: #2b2b2b; background: #fffdf6; border: 1px solid var(--putty-edge); border-radius: 4px; }
+#sysout mark { background: #ffe08a; color: inherit; }
+[hidden] { display: none !important; }
+
+@media (max-width: 1100px) {
+  .tray { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 980px) {
+  .classroom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .tray { display: flex; overflow-x: auto; padding-bottom: .4rem; }
+  .tray ol { grid-auto-columns: 6.6rem; }
+  .position { order: 3; width: 100%; }
+}

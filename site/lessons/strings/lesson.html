@@ -1,0 +1,14 @@
+<p><code>UNSTRING</code> splits a field, <code>STRING</code> glues pieces together, and <code>INSPECT</code> counts or replaces characters.</p>
+<pre>UNSTRING ISO-DATE DELIMITED BY "-"
+    INTO THE-YEAR THE-MONTH
+END-UNSTRING
+MOVE SPACES TO LABEL-OUT
+STRING THE-MONTH DELIMITED BY SPACE
+       "/" DELIMITED BY SIZE
+       THE-YEAR DELIMITED BY SPACE
+    INTO LABEL-OUT
+END-STRING
+INSPECT WORD TALLYING N FOR ALL "E"</pre>
+<p><code>DELIMITED BY SPACE</code> stops at the first space, which drops a field's padding. <code>BY SIZE</code> takes all of it. Clear the target first: <code>STRING</code> doesn't.</p>
+<div class="task"><p>Split <code>FULL-NAME</code> at the comma, greet the person first name first, and count the letter A in the full name:</p><pre>DEAR ADA LOVELACE
+LETTER A: 03</pre></div>

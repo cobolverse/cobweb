@@ -1,0 +1,7 @@
+<p>A <code>V</code> in a picture marks where the decimal point is. <code>PIC 99V99</code> holds 00.00 to 99.99, exactly, with no floating-point surprises. That is why banks still like COBOL.</p>
+<p><code>COMPUTE</code> does arithmetic. Extra decimals are cut off unless you ask for <code>ROUNDED</code>.</p>
+<pre>COMPUTE AREA-M2 = WIDTH * DEPTH
+COMPUTE SHARE ROUNDED = TOTAL / 3</pre>
+<p>Put spaces around <code>*</code>, <code>/</code>, <code>+</code> and <code>-</code>: <code>A-B</code> is a name.</p>
+<div class="task"><p>Work out <code>PAY</code> as hours times rate, and <code>TAX</code> as 15% of the pay, rounded to the cent. With 38 hours at 17.25 the program prints:</p><pre>PAY 0655.50
+TAX 0098.33</pre><p>The grader also tries other hours and rates.</p></div>

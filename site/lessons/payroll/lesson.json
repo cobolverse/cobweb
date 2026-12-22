@@ -1,0 +1,34 @@
+{
+  "hints": [
+    "Before PERFORM PRINT-WORKER, test IF DEPT NOT = LAST-DEPT.",
+    "Write a paragraph PRINT-DEPT-TOTAL at the end. It moves DEPT-TOTAL to MONEY-OUT, displays LAST-DEPT \"  TOTAL     \" MONEY-OUT, and moves 0 to DEPT-TOTAL.",
+    "Wrap that paragraph in IF LAST-DEPT NOT = SPACES, and perform it again after the loop."
+  ],
+  "rules": [],
+  "cases": [
+    {
+      "name": "two departments",
+      "files": {
+        "time-file.dat": "SHOPADA   402000\nSHOPGRACE 422250\nYARDJEAN  201500\n"
+      }
+    },
+    {
+      "name": "one worker",
+      "files": {
+        "time-file.dat": "LAB ALAN  019999\n"
+      }
+    },
+    {
+      "name": "nobody worked",
+      "files": {
+        "time-file.dat": ""
+      }
+    },
+    {
+      "name": "five departments",
+      "files": {
+        "time-file.dat": "D1  W00   101200\nD1  W01   151235\nD1  W02   201270\nD2  W03   251305\nD2  W04   301340\nD2  W05   351375\nD3  W06   401410\nD3  W07   451445\nD3  W08   501480\nD4  W09   551515\nD4  W10   601550\nD4  W11   651585\nD5  W12   701620\n"
+      }
+    }
+  ]
+}

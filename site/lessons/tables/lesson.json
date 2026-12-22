@@ -1,0 +1,36 @@
+{
+  "hints": [
+    "Replace the two MOVEs with PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5 ... END-PERFORM.",
+    "Inside the loop, ADD SCORE(I) TO TOTAL.",
+    "IF SCORE(I) > HIGHEST, MOVE SCORE(I) TO HIGHEST."
+  ],
+  "rules": [
+    {
+      "need": "SCORE\\s*\\(\\s*I\\s*\\)",
+      "message": "Uses the subscript SCORE(I)"
+    }
+  ],
+  "cases": [
+    {
+      "name": "five scores"
+    },
+    {
+      "name": "best score first",
+      "set": {
+        "SCORE-DATA": "\"100050060070081\""
+      }
+    },
+    {
+      "name": "best score last",
+      "set": {
+        "SCORE-DATA": "\"001002003004005\""
+      }
+    },
+    {
+      "name": "all zero",
+      "set": {
+        "SCORE-DATA": "\"000000000000000\""
+      }
+    }
+  ]
+}

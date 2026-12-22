@@ -1,0 +1,8 @@
+<p><code>OCCURS</code> repeats a field. You pick one with a subscript, and counting starts at 1: <code>SCORE(1)</code> is the first.</p>
+<pre>01 RAIN-TABLE.
+   05 RAIN        PIC 99  OCCURS 7 TIMES.
+    ...
+    DISPLAY RAIN(3)</pre>
+<p><code>REDEFINES</code> lays a second picture over the same storage. It is the classic way to fill a table: here 15 characters become five 3-digit scores.</p>
+<div class="task"><p>Loop over the five scores. Add each one to <code>TOTAL</code> and keep the largest in <code>HIGHEST</code>. The program prints:</p><pre>HIGHEST 093
+AVERAGE  79.0</pre></div>

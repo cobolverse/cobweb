@@ -1,0 +1,30 @@
+{
+  "hints": [
+    "The four statements between the first MOVE and STOP RUN are the body of the loop.",
+    "PERFORM VARYING STEP-NO FROM 1 BY 1 UNTIL STEP-NO > 12",
+    "Drop the MOVE 1 TO STEP-NO: VARYING does it. Close the loop with END-PERFORM."
+  ],
+  "rules": [
+    {
+      "need": "\\bVARYING\\b",
+      "message": "Uses PERFORM VARYING"
+    }
+  ],
+  "cases": [
+    {
+      "name": "the 7 times table"
+    },
+    {
+      "name": "the 12 times table",
+      "set": {
+        "BASE-NUMBER": "12"
+      }
+    },
+    {
+      "name": "the 80 times table",
+      "set": {
+        "BASE-NUMBER": "80"
+      }
+    }
+  ]
+}

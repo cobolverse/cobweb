@@ -1,0 +1,43 @@
+{
+  "hints": [
+    "OPEN INPUT SALES-FILE first, CLOSE SALES-FILE last.",
+    "Loop with PERFORM UNTIL END-OF-FILE around the READ.",
+    "AT END, SET END-OF-FILE TO TRUE. NOT AT END, MOVE SALES-RECORD TO SALE, then add to SALE-COUNT and TOTAL-ITEMS."
+  ],
+  "rules": [
+    {
+      "need": "\\bREAD\\s+SALES-FILE\\b",
+      "message": "Reads SALES-FILE"
+    },
+    {
+      "need": "\\bCLOSE\\s+SALES-FILE\\b",
+      "message": "Closes SALES-FILE"
+    }
+  ],
+  "cases": [
+    {
+      "name": "three sales",
+      "files": {
+        "sales-file.dat": "BOLT      0120\nNUT       0040\nWASHER    0005\n"
+      }
+    },
+    {
+      "name": "one big sale",
+      "files": {
+        "sales-file.dat": "GIRDER    9999\n"
+      }
+    },
+    {
+      "name": "an empty file",
+      "files": {
+        "sales-file.dat": ""
+      }
+    },
+    {
+      "name": "a busy day",
+      "files": {
+        "sales-file.dat": "PART 1    0037\nPART 2    0074\nPART 3    0111\nPART 4    0148\nPART 5    0185\nPART 6    0222\nPART 7    0259\nPART 8    0296\nPART 9    0333\nPART 10   0370\nPART 11   0407\nPART 12   0444\nPART 13   0481\nPART 14   0518\nPART 15   0555\nPART 16   0592\nPART 17   0629\nPART 18   0666\nPART 19   0703\nPART 20   0740\nPART 21   0777\nPART 22   0814\nPART 23   0851\nPART 24   0888\nPART 25   0925\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "hello",
+    "unit": "Cards and data",
+    "title": "Say hello",
+    "concept": "DISPLAY"
+  },
+  {
+    "slug": "columns",
+    "unit": "Cards and data",
+    "title": "Mind the columns",
+    "concept": "The 80-column card"
+  },
+  {
+    "slug": "picture",
+    "unit": "Cards and data",
+    "title": "Draw a PICTURE",
+    "concept": "PIC and MOVE"
+  },
+  {
+    "slug": "compute",
+    "unit": "Cards and data",
+    "title": "Do the sums",
+    "concept": "COMPUTE and ROUNDED"
+  },
+  {
+    "slug": "editing",
+    "unit": "Cards and data",
+    "title": "Print it nicely",
+    "concept": "Edited pictures"
+  },
+  {
+    "slug": "if",
+    "unit": "Decisions",
+    "title": "Pay the overtime",
+    "concept": "IF and ELSE"
+  },
+  {
+    "slug": "conditions",
+    "unit": "Decisions",
+    "title": "Name the condition",
+    "concept": "Level 88"
+  },
+  {
+    "slug": "evaluate",
+    "unit": "Decisions",
+    "title": "Pick a case",
+    "concept": "EVALUATE"
+  },
+  {
+    "slug": "perform",
+    "unit": "Loops and tables",
+    "title": "Call a paragraph",
+    "concept": "PERFORM"
+  },
+  {
+    "slug": "varying",
+    "unit": "Loops and tables",
+    "title": "Count the steps",
+    "concept": "PERFORM VARYING"
+  },
+  {
+    "slug": "until",
+    "unit": "Loops and tables",
+    "title": "Loop until done",
+    "concept": "PERFORM UNTIL"
+  },
+  {
+    "slug": "tables",
+    "unit": "Loops and tables",
+    "title": "Set the table",
+    "concept": "OCCURS"
+  },
+  {
+    "slug": "strings",
+    "unit": "Real work",
+    "title": "Cut and paste text",
+    "concept": "UNSTRING, STRING, INSPECT"
+  },
+  {
+    "slug": "files",
+    "unit": "Real work",
+    "title": "Read a file",
+    "concept": "OPEN, READ, CLOSE"
+  },
+  {
+    "slug": "call",
+    "unit": "Real work",
+    "title": "Call a program",
+    "concept": "CALL and LINKAGE"
+  },
+  {
+    "slug": "payroll",
+    "unit": "Real work",
+    "title": "Run the payroll",
+    "concept": "The control break"
+  }
+]

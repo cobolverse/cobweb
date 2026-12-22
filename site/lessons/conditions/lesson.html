@@ -1,0 +1,9 @@
+<p>A level <b>88</b> gives a name to a value of the field above it. It takes no storage: it is a question you can ask.</p>
+<pre>01 ANSWER         PIC X  VALUE "Y".
+   88 SAID-YES    VALUES "Y" "y".
+    ...
+    IF SAID-YES
+        DISPLAY "GO AHEAD"
+    END-IF</pre>
+<p>One name can cover several values, and the program reads like English.</p>
+<div class="task"><p>An order's status is <code>S</code> once shipped, and <code>N</code>, <code>P</code> or <code>H</code> while it is open. Add the level 88s <code>IS-SHIPPED</code> and <code>IS-OPEN</code> and use them to print <code>ON ITS WAY</code>, <code>STILL HERE</code>, or for anything else <code>UNKNOWN STATUS</code>.</p></div>

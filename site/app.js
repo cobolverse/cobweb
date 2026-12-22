@@ -1,76 +1,23 @@
 // COBWEB: the page. Keypunch (editor) -> compiler worker (cobfront +
 // cobol2rust in Pyodide) -> runner worker (rivet) -> printer.
 
+import { CardEditor } from "./editor.js";
+import { esc, hlRust, span } from "./highlight.js";
 import { PunchCard, zoneOf } from "./punchcard.js";
 
 const $ = (s, el = document) => el.querySelector(s);
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const span = (cls, s) => `<span class="${cls}">${esc(s)}</span>`;
 const fmtInt = (n) => Number(n).toLocaleString("en-US");
 const LS_SRC = "cobweb.source", LS_DS = "cobweb.datasets", LS_JOB = "cobweb.job", LS_EX = "cobweb.example";
 
-// ---------- highlighting ----------
-
-const COBOL_KW = new Set(("IDENTIFICATION ENVIRONMENT DATA PROCEDURE DIVISION SECTION PROGRAM-ID WORKING-STORAGE " +
-  "LOCAL-STORAGE FILE FD SD SELECT ASSIGN CONFIGURATION INPUT-OUTPUT FILE-CONTROL PIC PICTURE VALUE VALUES " +
-  "OCCURS TIMES DEPENDING ON INDEXED BY REDEFINES USAGE COMP COMP-3 COMPUTATIONAL-3 DISPLAY ACCEPT FROM MOVE TO " +
-  "ADD SUBTRACT MULTIPLY DIVIDE COMPUTE GIVING REMAINDER ROUNDED SIZE ERROR NOT IF ELSE END-IF EVALUATE WHEN OTHER " +
-  "END-EVALUATE ALSO THRU THROUGH TRUE FALSE PERFORM UNTIL VARYING AFTER BEFORE TEST WITH END-PERFORM GO STOP RUN " +
-  "GOBACK EXIT PARAGRAPH CONTINUE STRING UNSTRING DELIMITED INTO POINTER COUNT IN INSPECT TALLYING REPLACING ALL " +
-  "LEADING TRAILING FIRST CHARACTERS SEARCH AT END END-SEARCH SET UP DOWN SORT ASCENDING DESCENDING KEY OPEN CLOSE " +
-  "READ WRITE REWRITE INPUT OUTPUT EXTEND I-O END-READ END-WRITE OF IS ARE AND OR GREATER LESS THAN EQUAL " +
-  "INITIALIZE COPY ZERO ZEROS ZEROES SPACE SPACES HIGH-VALUE HIGH-VALUES LOW-VALUE LOW-VALUES QUOTE QUOTES " +
-  "FILLER DATE RECORD RECORDING MODE FILE-ID END-STRING END-UNSTRING END-COMPUTE END-ADD END-SUBTRACT " +
-  "END-MULTIPLY END-DIVIDE NUMERIC ALPHABETIC POSITIVE NEGATIVE ORGANIZATION LINE SEQUENTIAL").split(" "));
-
-function hlCobolLine(line) {
-  if (line.length > 6 && (line[6] === "*" || line[6] === "/")) return span("seq", line.slice(0, 6)) + span("c", line.slice(6));
-  let out = "", rest = line;
-  if (/^\d{6}/.test(line)) { out = span("seq", line.slice(0, 6)); rest = line.slice(6); }
-  const re = /("(?:[^"]|"")*"?|'(?:[^']|'')*'?)|(\*>.*$)|(\b(?:PIC|PICTURE)\s+(?:IS\s+)?)(\S+?)(?=\.?(?:\s|$))|(\b\d+(?:\.\d+)?\b)|([A-Za-z][A-Za-z0-9-]*)/g;
-  let i = 0, m, first = true;
-  while ((m = re.exec(rest))) {
-    out += esc(rest.slice(i, m.index));
-    if (m[1]) out += span("s", m[1]);
-    else if (m[2]) out += span("c", m[2]);
-    else if (m[3]) out += span("k", m[3].trimEnd()) + esc(m[3].slice(m[3].trimEnd().length)) + span("p", m[4]);
-    else if (m[5]) out += span(first && /^\s*$/.test(rest.slice(0, m.index)) ? "m" : "n", m[5]);
-    else if (m[6]) out += COBOL_KW.has(m[6].toUpperCase()) ? span("k", m[6]) : esc(m[6]);
-    first = false;
-    i = re.lastIndex;
-  }
-  return out + esc(rest.slice(i));
-}
-
-const RUST_KW = new Set(("fn let mut if else match loop while for in return break continue struct impl pub use " +
-  "self Self as ref move const static enum trait where true false Some None Ok Err").split(" "));
-const RUST_TY = new Set("usize i64 i32 i128 u8 u32 u64 f64 bool String str Vec Option char HashMap".split(" "));
-function hlRust(src) {
-  const re = /(\/\/.*$)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|('[A-Za-z_]\w*)|(\b\d[\d_]*(?:\.\d+)?(?:[iuf](?:8|16|32|64|128|size))?\b)|([A-Za-z_]\w*!)|([A-Za-z_]\w*)/gm;
-  let out = "", i = 0, m;
-  while ((m = re.exec(src))) {
-    out += esc(src.slice(i, m.index));
-    if (m[1]) out += span("c", m[1]);
-    else if (m[2] || m[3]) out += span("s", m[2] || m[3]);
-    else if (m[4]) out += span("m", m[4]);
-    else if (m[5]) out += span("n", m[5]);
-    else if (m[6]) out += span("p", m[6]);
-    else if (m[7]) out += RUST_KW.has(m[7]) ? span("k", m[7]) : RUST_TY.has(m[7]) ? span("p", m[7]) : esc(m[7]);
-    i = re.lastIndex;
-  }
-  return out + esc(src.slice(i));
-}
-
 // ---------- state ----------
 
-const src = $("#src");
 const card = new PunchCard($("#card"));
 let examples = [];
 let datasets = loadDatasets();
 let compiler = null, compilerReady = false, compilerVersion = "";
 let runner = null, runnerReady = false;
 let lastRust = "", lastProgram = "program";
-let busy = false, pendingRun = false, runId = 0, errLine = null;
+let busy = false, pendingRun = false, runId = 0;
 let freshFiles = new Set();
 
 function loadDatasets() {
@@ -91,48 +38,9 @@ function setState(state, msg, cls) {
 
 // ---------- editor ----------
 
-function measureColumn() {
-  const probe = document.createElement("span");
-  probe.textContent = "M".repeat(100);
-  probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font-family:var(--mono);font-size:13.5px";
-  $("#editor").appendChild(probe);
-  const w = probe.getBoundingClientRect().width / 100;
-  probe.remove();
-  document.documentElement.style.setProperty("--cw", w + "px");
-}
+const editor = new CardEditor({ textarea: $("#src"), hl: $("#hl"), box: $("#editor"), ruler: $("#ruler"), onCursor: updateCard, onInput: saveSoon });
 
-function buildRuler() {
-  let r = "";
-  for (let c = 1; c <= 80; c++) r += c % 10 === 0 ? String((c / 10) % 10) : c % 5 === 0 ? "+" : c === 7 ? "*" : c === 8 ? "A" : c === 12 ? "B" : "-";
-  $("#ruler").textContent = r;
-}
-
-function cursorPos() {
-  const v = src.value, p = src.selectionStart;
-  const before = v.slice(0, p);
-  const line = before.split("\n").length;
-  const col = p - before.lastIndexOf("\n");
-  return { line, col };
-}
-
-function renderEditor() {
-  const { line } = cursorPos();
-  const lines = src.value.split("\n");
-  $("#hl").innerHTML = lines.map((l, i) => {
-    const h = hlCobolLine(l) || " ";
-    if (errLine === i + 1) return `<span class="errline">${h}</span>`;
-    if (line === i + 1 && document.activeElement === src) return `<span class="curline">${h}</span>`;
-    return h;
-  }).join("\n") + "\n";
-  src.style.height = "auto";
-  src.style.height = src.scrollHeight + "px";
-  src.style.width = "auto";
-  src.style.width = Math.max(src.parentElement.clientWidth, src.scrollWidth) + "px";
-}
-
-function updateCard() {
-  const { line, col } = cursorPos();
-  const text = src.value.split("\n")[line - 1] || "";
+function updateCard({ text, line, col }) {
   card.show(text, col);
   $("#card-no").textContent = String(line).padStart(4, "0");
   $("#card-col").textContent = String(col).padStart(2, "0");
@@ -140,20 +48,9 @@ function updateCard() {
 }
 
 let saveTimer = null;
-function onEdit() {
-  errLine = null;
-  renderEditor();
-  updateCard();
+function saveSoon() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { try { localStorage.setItem(LS_SRC, src.value); } catch { /* ignore */ } }, 400);
-}
-
-function setSource(text) {
-  src.value = text;
-  src.selectionStart = src.selectionEnd = 0;
-  errLine = null;
-  renderEditor();
-  updateCard();
+  saveTimer = setTimeout(() => { try { localStorage.setItem(LS_SRC, editor.value); } catch { /* ignore */ } }, 400);
 }
 
 // ---------- printer ----------
@@ -308,14 +205,13 @@ function run() {
   }
   if (busy) return;
   busy = true;
-  errLine = null;
-  renderEditor();
+  editor.setError(null);
   $("#run").disabled = true;
   const id = ++runId;
   job = { id, no: jobNumber(), t0: performance.now(), compileMs: 0, name: "PROGRAM" };
   setState("COMPILING", "cobfront is reading the deck; cobol2rust is writing Rust.", "busy");
   printJob(`COBWEB  JOB ${job.no}                                  ${stamp()}`, span("note", "COMPILING…"));
-  compiler.postMessage({ type: "compile", id, source: src.value, copybooks: copybooks() });
+  compiler.postMessage({ type: "compile", id, source: editor.value, copybooks: copybooks() });
 }
 
 function onCompiled(m) {
@@ -324,9 +220,8 @@ function onCompiled(m) {
   if (!m.ok) {
     busy = false;
     $("#run").disabled = false;
-    errLine = m.line || null;
-    renderEditor();
-    if (errLine) jumpToLine(errLine);
+    editor.setError(m.line || null);
+    if (m.line) editor.jumpTo(m.line);
     printJob(`COBWEB  JOB ${job.no}  COMPILE                       ${stamp()}`,
       span("err", "COMPILE ERROR\n" + m.error) + "\n\n" +
       span("note", "cobol2rust refuses what it does not support, by name. The \"How it works\" section links the supported subset.") +
@@ -396,18 +291,6 @@ function stop() {
   job = null;
 }
 
-function jumpToLine(n) {
-  const lines = src.value.split("\n");
-  let p = 0;
-  for (let i = 0; i < n - 1 && i < lines.length; i++) p += lines[i].length + 1;
-  src.focus();
-  src.selectionStart = src.selectionEnd = p;
-  updateCard();
-  renderEditor();
-  const lh = parseFloat(getComputedStyle(src).lineHeight) || 20;
-  $("#editor").scrollTop = Math.max(0, (n - 4) * lh);
-}
-
 // ---------- sharing ----------
 
 const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -426,9 +309,9 @@ async function inflate(bytes) {
 async function share() {
   let hash;
   try {
-    hash = "#z=" + b64url(await deflate(src.value));
+    hash = "#z=" + b64url(await deflate(editor.value));
   } catch {
-    hash = "#t=" + b64url(new TextEncoder().encode(src.value));
+    hash = "#t=" + b64url(new TextEncoder().encode(editor.value));
   }
   const url = location.href.split("#")[0] + hash;
   history.replaceState(null, "", hash);
@@ -468,7 +351,7 @@ async function loadExamples() {
 
 async function loadExample(file) {
   const text = await fetch("examples/" + file).then((r) => r.text());
-  setSource(text);
+  editor.setSource(text);
   try { localStorage.setItem(LS_SRC, text); localStorage.setItem(LS_EX, file); } catch { /* ignore */ }
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 }
@@ -476,32 +359,19 @@ async function loadExample(file) {
 // ---------- wiring ----------
 
 async function main() {
-  measureColumn();
-  buildRuler();
   await loadExamples();
   const shared = await sourceFromHash();
   let saved = null;
   try { saved = localStorage.getItem(LS_SRC); } catch { /* ignore */ }
-  if (shared != null) setSource(shared);
-  else if (saved) setSource(saved);
+  if (shared != null) editor.setSource(shared);
+  else if (saved) editor.setSource(saved);
   else await loadExample(examples[0].file);
   try { $("#examples").value = shared == null ? (localStorage.getItem(LS_EX) || "") : ""; } catch { /* ignore */ }
   renderDatasets();
 
-  src.addEventListener("input", onEdit);
-  for (const ev of ["keyup", "click", "focus", "blur", "select"]) src.addEventListener(ev, () => { updateCard(); renderEditor(); });
-  src.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); return; }
-    if (e.key === "Tab" && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
-      // tab to the next COBOL margin: column 8 (Area A), then 12 (Area B), then every 4
-      e.preventDefault();
-      const { col } = cursorPos();
-      const stops = [8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72];
-      const next = stops.find((s) => s > col) || col + 1;
-      document.execCommand("insertText", false, " ".repeat(next - col));
-    }
+  $("#src").addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
   });
-  $("#editor").addEventListener("scroll", () => { $(".ruler").scrollLeft = $("#editor").scrollLeft; });
   $("#run").addEventListener("click", run);
   $("#stop").addEventListener("click", stop);
   $("#share").addEventListener("click", share);
@@ -534,7 +404,6 @@ async function main() {
     saveDatasets();
     renderDatasets();
   });
-  window.addEventListener("resize", renderEditor);
 
   fetch("build.json").then((r) => (r.ok ? r.json() : null)).then((b) => {
     if (!b) return;

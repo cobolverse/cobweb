@@ -1,0 +1,6 @@
+      *> fails: output
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. HELLO.
+       PROCEDURE DIVISION.
+           DISPLAY "HELLO, WORLD COBOL IS RUNNING"
+           STOP RUN.

@@ -1,0 +1,8 @@
+<p>Nobody wants a bill for <code>003748.50</code>. An <b>edited picture</b> formats a number when you <code>MOVE</code> it in:</p>
+<table><tr><th><code>Z</code></th><td>a digit, or a space for a leading zero</td></tr><tr><th><code>$$$</code></th><td>a dollar sign that floats next to the first digit</td></tr><tr><th><code>,</code> <code>.</code></th><td>printed where they stand</td></tr></table>
+<pre>01 MILES          PIC 9(5)  VALUE 1204.
+01 MILES-OUT      PIC ZZ,ZZ9.
+    ...
+    MOVE MILES TO MILES-OUT</pre>
+<p>puts <code>&nbsp;1,204</code> in <code>MILES-OUT</code>. Do sums with the plain field, then move the answer to the edited one.</p>
+<div class="task"><p>Give the two <code>-OUT</code> fields edited pictures: <code>QUANTITY-OUT</code> two wide, and <code>TOTAL-OUT</code> eleven wide with a floating dollar sign. The bill should read:</p><pre> 3 ITEMS   $3,748.50</pre></div>

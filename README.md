@@ -7,6 +7,9 @@ line-printer paper.
 
 **Live: <https://cobolverse.github.io/cobweb/>**
 
+**Learn COBOL: <https://cobolverse.github.io/cobweb/learn.html>**, sixteen short
+lessons from `DISPLAY` to a payroll report, graded in the browser.
+
 ## How a program runs
 
 ```
@@ -46,6 +49,9 @@ command line.
 - every example on the site prints the same thing, writes the same files
   and exits with the same status under rivet, rivet's WebAssembly build
   (under node) and `rustc`;
+- every lesson's solution passes its own grader, and its starter and the
+  wrong answers in `tests/lessons/` don't. With `cobc` installed (CI has
+  it), the expected printouts must also be what GnuCOBOL prints;
 - rivet's own tests pass (`cargo test`).
 
 ## Layout
@@ -53,11 +59,15 @@ command line.
 ```
 rivet/            the interpreter (Rust; cdylib for the browser, rivet-run on the command line)
 site/             the page: index.html, style.css, app.js, the workers, the punch card, examples/
+site/learn.html   the lessons page (learn.js, learn.css); grader.js does the grading
+site/lessons/     one directory per lesson, index.json (their order), transcript.cbl
 site/glue.py      the Python side of the page's call into cobol2rust.py
 tools/build.sh    builds and checks everything into dist/
 tools/pins.env    the cobol2rust commit the site ships
 tools/test_goldens.py   cobol2rust's golden suite through rivet
 tools/test_examples.py  the site's examples through rivet, rivet.wasm and rustc
+tools/test_lessons.mjs  every lesson through the grader and GnuCOBOL
+tests/lessons/    wrong answers the grader must catch
 ```
 
 ## Building
@@ -82,3 +92,33 @@ To move the site to a newer cobol2rust, change `COBOL2RUST_REV` in
 Files a program writes land in the DATASETS tab and stay in the browser's
 local storage, so the next run can read them. Edit them there to feed a
 program new input. A dataset named `NAME.cpy` is a COPY member.
+
+## Lessons
+
+A lesson is a directory in `site/lessons/`:
+
+| File | What |
+|---|---|
+| `lesson.html` | the text, ending in a `<div class="task">` that shows the first case's printout |
+| `starter.cbl`, `solution.cbl` | what the student starts from, and one answer |
+| `lesson.json` | hints, rules and cases |
+| `expected.json` | the printout for each case, written by GnuCOBOL |
+
+A **rule** checks the source, with comments and the text of literals removed:
+`need` and `avoid` are regular expressions, `columns` wants every card to fit
+in 72 columns. A **case** is one run. `set` changes the `VALUE` of 01-level
+fields first, and `files` supplies input files, so a program that only prints
+the expected answer fails.
+
+To add one, list it in `index.json`, put at least one wrong answer in
+`tests/lessons/SLUG.NAME.cbl` (its first card says whether a `rule` or the
+`output` catches it), and run
+
+```console
+$ node tools/test_lessons.mjs build/cobol2rust --bless    # needs cobc and one tools/build.sh
+```
+
+`--bless` writes `expected.json` from GnuCOBOL; without it the script only
+checks. In a lesson that reads a file, name the file after its `FD`
+(`SALES-FILE`, `"sales-file.dat"`) until
+[cobol2rust#33](https://github.com/cobolverse/cobol2rust/issues/33) is fixed.

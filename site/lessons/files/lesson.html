@@ -1,0 +1,15 @@
+<p>This is what COBOL is for. <code>SELECT</code> ties a file to a name on disk, <code>FD</code> describes its record, and the program reads it one record at a time.</p>
+<pre>OPEN INPUT MAIL-FILE
+PERFORM UNTIL NO-MORE-MAIL
+    READ MAIL-FILE
+        AT END
+            SET NO-MORE-MAIL TO TRUE
+        NOT AT END
+            MOVE MAIL-RECORD TO LETTER
+            ADD 1 TO LETTER-COUNT
+    END-READ
+END-PERFORM
+CLOSE MAIL-FILE</pre>
+<p><code>SET</code> on a level 88 moves its value into the field. Work on the record only under <code>NOT AT END</code>: after the last record there is nothing left to count. Moving the record to a <b>group</b> such as <code>SALE</code> splits it into the fields below it.</p>
+<div class="task"><p>Read <code>sales-file.dat</code> (it is shown under the editor). Count the sales and add up the items:</p><pre>SALES 003
+ITEMS 000165</pre></div>

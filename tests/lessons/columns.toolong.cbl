@@ -1,0 +1,7 @@
+      *> fails: rule
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. NOTICE.
+       PROCEDURE DIVISION.
+           DISPLAY "THE CARD READER IS CLOSED FOR REPAIRS"
+                                   DISPLAY "PLEASE LEAVE YOUR DECK WITH THE OPERATOR"
+           STOP RUN.
